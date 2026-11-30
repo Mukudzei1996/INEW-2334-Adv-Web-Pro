@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A project and task management application for organizing projects and tracking tasks.">
+    <meta name="keywords" content="project management, task management, productivity, Flask API">
+    <meta name="author" content="INEW-2334 Project">
+    <title>Project & Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Project & Task Manager</h1>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#projects">Projects</a>
+            <a href="#tasks">Tasks</a>
+            <button id="logoutBtn" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Login and Registration -->
+        <section id="login">
+            <h2>Welcome to Project & Task Manager</h2>
+            <p>Log in or create an account to manage your projects and tasks.</p>
+
+            <h3>Login</h3>
+            <form id="loginForm">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+            </form>
+
+            <hr>
+
+            <h3>Create an Account</h3>
+            <form id="registerForm">
+                <input
+                    type="text"
+                    id="registerUsername"
+                    placeholder="Username"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Password (minimum 8 characters)"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <p>Manage your projects and tasks in one place.</p>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>My Projects</h2>
+
+            <form id="projectForm">
+                <input
+                    type="text"
+                    id="projectName"
+                    placeholder="Project name"
+                    required
+                >
+
+                <textarea
+                    id="projectDescription"
+                    placeholder="Project description"
+                ></textarea>
+
+                <button type="submit">Add Project</button>
+            </form>
+
+            <div id="projectList"></div>
+        </section>
+
+        <!-- Tasks -->
+        <section id="tasks">
+            <h2>My Tasks</h2>
+
+            <form id="taskForm">
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Task title"
+                    required
+                >
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Task description"
+                ></textarea>
+
+                <select id="projectId" required>
+                    <option value="">Select a project</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+            </form>
+
+            <div id="taskList"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Project & Task Management API | INEW-2334</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
